@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LG | Mon univers</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* ANIMATION */
+.intro-animation {
+    position: fixed;
+    inset: 0;
+    background: #101010;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: disparition 1s ease 2.5s forwards;
+    pointer-events: none;
+}
+
+.logo-intro {
+    color: #d4af37;
+    font-size: 80px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    text-shadow: 0 0 10px #d4af37,
+                 0 0 25px #d4af37;
+    animation: apparition 1.5s ease;
+}
+
+@keyframes apparition {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes disparition {
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* MENU */
+header {
+    background: #181818;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #d4af37;
+}
+
+.logo {
+    color: #d4af37;
+    font-size: 30px;
+    font-weight: bold;
+    text-shadow: 0 0 10px #d4af37;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d4af37;
+}
+
+/* ACCUEIL */
+.accueil {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.photo-profil {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #d4af37;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px #d4af37;
+}
+
+h1 {
+    color: #d4af37;
+    font-size: 35px;
+}
+
+.accueil h2 {
+    margin: 10px 0;
+}
+
+/* BOUTONS */
+.bouton {
+    display: inline-block;
+    background: #d4af37;
+    color: black;
+    padding: 12px 25px;
+    margin-top: 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 0 10px #d4af37;
+    transition: 0.3s;
+}
+
+.bouton:hover {
+    box-shadow: 0 0 25px #d4af37;
+    transform: scale(1.05);
+}
+
+/* SECTIONS */
+section.contenu {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.contenu h2 {
+    color: #d4af37;
+    margin-bottom: 25px;
+}
+
+/* PROJETS */
+.projets {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.carte {
+    background: #1c1c1c;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    padding: 25px;
+    width: 250px;
+    transition: 0.3s;
+}
+
+.carte:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 18px #d4af37;
+}
+
+.carte h3 {
+    color: #d4af37;
+    margin-bottom: 10px;
+}
+
+/* FORMULAIRE */
+.formulaire {
+    max-width: 450px;
+    margin: auto;
+    text-align: left;
+}
+
+.formulaire label {
+    display: block;
+    margin-top: 15px;
+    color: #d4af37;
+}
+
+.formulaire input,
+.formulaire textarea {
+    width: 100%;
+    padding: 13px;
+    margin-top: 6px;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    background: #1c1c1c;
+    color: white;
+    font-size: 16px;
+}
+
+.formulaire textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.formulaire button {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* PIED DE PAGE */
+footer {
+    background: #181818;
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #d4af37;
+    color: #aaa;
+}
+
+/* TELEPHONE */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .carte {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANIMATION LG -->
+<div class="intro-animation">
+    <div class="logo-intro">LG</div>
+</div>
+
+<!-- MENU -->
+<header>
+    <div class="logo">LG</div>
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- ACCUEIL -->
+<section class="accueil" id="accueil">
+
+    <img src="ma-photo.jpg"
+         alt="Photo de LG"
+         class="photo-profil">
+
+    <h1>Bienvenue chez LG</h1>
+    <h2>Passionné de technologie</h2>
+
+    <p>
+        Je découvre, j'apprends et je construis
+        mon univers numérique.
+    </p>
+
+    <a href="#projets" class="bouton">
+        Découvrir mes projets
+    </a>
+
+</section>
+
+<!-- À PROPOS -->
+<section class="contenu" id="apropos">
+    <h2>À propos de moi</h2>
+
+    <p>
+        Bienvenue dans mon univers LG !
+        Je suis passionné par la technologie,
+        le numérique et la créativité.
+        Ce site présente mon univers et mes idées.
+    </p>
+</section>
+
+<!-- PROJETS -->
+<section class="contenu" id="projets">
+    <h2>Mes projets</h2>
+
+    <div class="projets">
+
+        <div class="carte">
+            <h3>Projet 1</h3>
+            <p>Mes premières créations numériques.</p>
+        </div>
+
+        <div class="carte">
+            <h3>Projet 2</h3>
+            <p>Mes découvertes dans la technologie.</p>
+        </div>
+
+        <div class="carte">
+            <h3>Projet 3</h3>
+            <p>Mes prochaines idées et réalisations.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contenu" id="contact">
+    <h2>Me contacter</h2>
+
+    <p>
+        Une question ou une idée ?
+        Tu peux préparer ton message ici.
+    </p>
+
+    <form class="formulaire"
+          onsubmit="event.preventDefault(); alert('Formulaire prêt ! Il faudra connecter un service d’envoi pour recevoir les messages.');">
+
+        <label for="nom">Ton nom</label>
+        <input
+            type="text"
+            id="nom"
+            placeholder="Entre ton nom"
+            required>
+
+        <label for="email">Ton adresse e-mail</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Entre ton e-mail"
+            required>
+
+        <label for="message">Ton message</label>
+        <textarea
+            id="message"
+            placeholder="Écris ton message..."
+            required></textarea>
+
+        <button type="submit" class="bouton">
+            Envoyer le message
+        </button>
+
+    </form>
+</section>
+
+<!-- PIED DE PAGE -->
+<footer>
+    <p>© 2026 LG - Mon univers numérique</p>
+</footer>
+
+</body>
+  </html>
+  
